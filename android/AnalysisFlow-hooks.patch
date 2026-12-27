@@ -1,0 +1,30 @@
+diff --git a/app/src/main/java/com/truthsayer/acquisition/AnalysisFlow.kt b/app/src/main/java/com/truthsayer/acquisition/AnalysisFlow.kt
+index b60c39e..b772e29 100644
+--- a/app/src/main/java/com/truthsayer/acquisition/AnalysisFlow.kt
++++ b/app/src/main/java/com/truthsayer/acquisition/AnalysisFlow.kt
+@@ -710,11 +710,25 @@ internal class AnalysisFlow(private val activity: Activity) {
+                 data.topics.forEach { resolvedTopic ->
+                     val topic = resolvedTopic.topic
+                     add(content, topic.title, 18f, ink, true)
++                    content.addView(text("Investigate topic with AI Connect", 13f, lime, true).apply {
++                        minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL
++                        isClickable = true; isFocusable = true
++                        setOnClickListener {
++                            AiConnectInvestigation(activity).open(saved, topic.topicId, topic.candidates.map { it.id }.toSet())
++                        }
++                    })
+                     resolvedTopic.claims.forEach { resolvedClaim ->
+                         val item = findingCard()
+                         content.addView(item)
+                         add(item, "What the video claims", 11f, muted, true)
+                         add(item, resolvedClaim.candidate.source.quote, 15f, ink, true)
++                        item.addView(text("Investigate with AI Connect", 13f, lime, true).apply {
++                            minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL
++                            isClickable = true; isFocusable = true
++                            setOnClickListener {
++                                AiConnectInvestigation(activity).open(saved, topic.topicId, setOf(resolvedClaim.candidate.source.id))
++                            }
++                        })
+                         resolvedClaim.verdicts.forEach { verdict ->
+                             if (verdict.row.assessedQuote != resolvedClaim.candidate.source.quote) {
+                                 add(item, "Claim detail: " + verdict.row.assessedQuote, 13f, muted)

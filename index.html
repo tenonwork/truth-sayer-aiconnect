@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="description" content="Investigate selected Truth Sayer evidence with your own AI account.">
+<title>Truth Sayer · AI Connect</title></head><body>
+<main><header><p class="eyebrow">TRUTH SAYER / OPTIONAL INVESTIGATION</p><h1>Ask more of the evidence.</h1>
+<p>Read the original finding. Ask follow-up questions with your connected AI account.</p></header>
+<section><h2>Selected evidence</h2>
+<p>In Truth Sayer, choose “Investigate with AI Connect”, review the selection and copy it. Paste it here after connecting your wallet if you switch browsers.</p>
+<label for="bundle">Evidence bundle</label><textarea id="bundle" spellcheck="false" autocomplete="off" placeholder="Paste your selected Truth Sayer evidence"></textarea>
+<label class="consent"><input id="consent" type="checkbox"> I authorize sending this selection and my questions to the AI account and provider I connect. Clipboard contents may be visible to my keyboard or other permitted apps.</label>
+<div class="actions"><button id="load">Use selected evidence</button><button id="sample" class="secondary">Load public sample</button><button id="clear" class="secondary">Clear investigation</button><button id="clipboard" class="secondary">Clear clipboard</button></div>
+<p id="selection" role="status">No evidence loaded.</p><details><summary>Review original assessments and citations</summary><pre id="original"></pre></details></section>
+<section><h2>Your AI account</h2><p id="status" role="status">Loading official SDK…</p>
+<div class="actions"><button id="connect">Connect your AI</button><button id="wallet" class="secondary">Use TensorPass on Android</button><a id="install" href="https://tensorpass.app/wallet" target="_blank" rel="noreferrer">Get the wallet</a></div>
+<div id="accounts" class="actions"></div><button id="disconnect" class="secondary">Disconnect / sign out</button>
+<p>Evidence and chat stay in this tab’s memory until sent to your selected provider. Reloading or clearing removes them. No evidence is stored on our server. Account sign-in storage is managed by the official SDK.</p></section>
+<section><h2>Follow-up investigation</h2><p class="notice">AI interpretation is separate from the original Truth Sayer assessment. It is not independent confirmation and cannot change saved verdicts.</p>
+<div id="conversation" aria-live="polite"></div><form id="ask"><label for="question">Your question</label><textarea id="question" maxlength="4000" required placeholder="Which propositions have evidence, and which remain uncertain?"></textarea>
+<div class="actions"><button id="send">Ask your AI</button><button id="stop" type="button" class="secondary" disabled>Stop</button></div></form>
+<details><summary>Read-only tool activity</summary><ul id="tools"></ul></details></section>
+</main><script type="module" src="/src/main.ts"></script></body></html>

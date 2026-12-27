@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "finding_id": "PUBLIC-SYNTHETIC-URANUS",
+  "topic": {
+    "id": "T1",
+    "title": "Uranus: rotation and orbit are separate propositions"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "quote": "Uranus rotates on its side and completes an orbit every 84 Earth years.",
+      "targets": [
+        {
+          "id": null,
+          "quote": "Uranus rotates on its side and completes an orbit every 84 Earth years.",
+          "status": "whole_assertion"
+        },
+        {
+          "id": "P1",
+          "quote": "Uranus rotates on its side.",
+          "status": "resolved"
+        },
+        {
+          "id": "P2",
+          "quote": "Uranus completes an orbit every 84 Earth years.",
+          "status": "resolved"
+        }
+      ],
+      "assessments": [
+        {
+          "proposition_id": "P1",
+          "original_quote": "Uranus rotates on its side and completes an orbit every 84 Earth years.",
+          "assessed_quote": "Uranus rotates on its side.",
+          "outcome": "insufficient_evidence",
+          "explanation": "Synthetic regression fixture deliberately contains no evidence for this proposition. This is not an astronomical verdict.",
+          "supporting": [],
+          "contradicting": [],
+          "limitations": [
+            "Synthetic sample; not a private finding or independent research."
+          ],
+          "search_provider_excerpts_only": true
+        }
+      ]
+    }
+  ]
+}
