@@ -45,10 +45,22 @@ The reported `chrome-extension://…/src/css/cheetah.styles.css` / `ERR_FILE_NOT
 
 Evidence and question fields request Grammarly opt-out and disable autocomplete. These are advisory hints, not access control. A permitted extension can still read inputs. The page advises disabling writing assistants for sensitive selections. No CSP or TensorPass security changes were made.
 
-The owner then opened the paired Chrome browser with extensions enabled. Grammarly’s desktop-integration element and installed/loaded body attributes were present. On the old deployed page, reload, sample selection, evidence focus and entering a synthetic follow-up question reproduced the favicon 404 plus five ERR_FILE_NOT_FOUND entries for chrome-extension://kbfnbcaeplbcioakkpcpgfkobkghlhen/src/css/cheetah.styles.css. No SDK error was observed. These extension-package failures were absent from fresh extension-free Chromium contexts. The supplied Grammarly.js/RenderWithStyles and telemetry/gate messages identify the same extension category but were not separately reproduced during this check. No extension settings were changed.
+The owner then opened the paired Chrome browser with extensions enabled. Grammarly’s desktop-integration element and installed/loaded body attributes were present. On the old deployed page, reload, sample selection, evidence focus and entering a synthetic follow-up question reproduced the favicon 404 plus repeated ERR_FILE_NOT_FOUND entries for chrome-extension://kbfnbcaeplbcioakkpcpgfkobkghlhen/src/css/cheetah.styles.css. No SDK error was observed. These extension-package failures were absent from fresh extension-free Chromium contexts. The supplied Grammarly.js/RenderWithStyles and telemetry/gate messages identify the same extension category but were not separately reproduced during this check. No extension settings were changed.
 
 The previously documented TensorPass 0.2.6 external-Chrome approval crash remains an upstream limitation. The already validated first-party TensorPass Browser route is preserved.
 
 ## Publication boundary
 
 Only an explicit list of browser UI, local favicon, tests, test configuration and public documentation files was synchronized into the existing clean public repository. No private Git history, backend, credentials, findings, transcripts, databases or raw helper logs were copied. The public site identifier remains public. The private feature branch is not merged into main.
+
+## Deployment result
+
+- Public application commit: [02f0ae9](https://github.com/tenonwork/truth-sayer-aiconnect/commit/02f0ae9a8de0a3a4c64c1f94fd22941aac2c8bfd).
+- [GitHub Pages workflow 52137128027](https://github.com/tenonwork/truth-sayer-aiconnect/actions/runs/52137128027): build and deployment succeeded, including the 6 existing tests, 12 browser cases and TypeScript/Vite build on Linux.
+- [Published demo](https://tenonwork.github.io/truth-sayer-aiconnect/): updated introduction and sample-first flow verified after deployment.
+- Production favicon: https://tenonwork.github.io/truth-sayer-aiconnect/favicon.svg — 200, image/svg+xml. JavaScript and CSS resolve under the project path.
+- Fresh production Chromium checks at 1440px and Android viewport 412px: no console warnings/errors, JavaScript errors, failed requests or HTTP errors; no horizontal overflow. Sample selection leaves consent unchecked and questions disabled.
+- Extension-enabled Chrome after deployment: Grammarly installation markers remained present. Sample review, explicit authorization, import-field focus and typing a synthetic question produced no observed console errors or warnings during the check. Questions remained disabled without an account, and clearing removed the selection. Advisory extension opt-out is not a privacy guarantee or a claim to have repaired Grammarly.
+- No additional live model inference was performed. Existing real Android first-party Browser inference remains the validated transport baseline.
+- GitHub emitted nonblocking deprecation annotations for existing action versions whose Node 20 runtime is being forced to Node 24. These are CI maintenance notices, separate from browser/application/SDK errors; deployment succeeded. Action-version modernization is outside this UI refinement.
+
