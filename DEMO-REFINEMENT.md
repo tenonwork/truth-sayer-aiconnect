@@ -63,4 +63,3 @@ Only an explicit list of browser UI, local favicon, tests, test configuration an
 - Extension-enabled Chrome after deployment: Grammarly installation markers remained present. Sample review, explicit authorization, import-field focus and typing a synthetic question produced no observed console errors or warnings during the check. Questions remained disabled without an account, and clearing removed the selection. Advisory extension opt-out is not a privacy guarantee or a claim to have repaired Grammarly.
 - No additional live model inference was performed. Existing real Android first-party Browser inference remains the validated transport baseline.
 - GitHub emitted nonblocking deprecation annotations for existing action versions whose Node 20 runtime is being forced to Node 24. These are CI maintenance notices, separate from browser/application/SDK errors; deployment succeeded. Action-version modernization is outside this UI refinement.
-
