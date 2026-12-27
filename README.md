@@ -1,6 +1,23 @@
 # Truth Sayer · TensorPass AI Connect
 
-Optional follow-up investigation for the existing Truth Sayer Android fact-checker. Select a saved claim or topic, review and copy its evidence, open this page in a supported browser, connect your AI account, paste the bundle and ask follow-up questions.
+A public demonstration of the TensorPass investigation component of Truth Sayer. The full Truth Sayer Android fact-checking application is private and is not distributed by this repository.
+
+## Try the public demonstration
+
+Open https://tenonwork.github.io/truth-sayer-aiconnect/ — no Android application is needed.
+
+1. Choose **Load public sample**.
+2. Review the original assessments and citations, check the explicit authorization box, then choose **Authorize evidence**.
+3. Connect your own supported AI account through the official wallet or an available web sign-in.
+4. Ask follow-up questions.
+
+The sample is synthetic demonstration data, not a verified real-world fact-check. Loading it performs no AI inference and sends no evidence to a provider. A supported connected account is required for live AI questions; loading or authorizing evidence alone does not make a model call. Loading another selection resets authorization. Unchecking consent withdraws authorization, aborts any active request and clears the conversation; already transmitted data cannot be recalled.
+
+## Optional Android import
+
+Already using the private Truth Sayer application? Select a saved claim or topic, choose “Investigate with AI Connect”, review and copy the exported bundle, then open **Import evidence from Truth Sayer** on the public page and choose **Import evidence**. Review and authorize the imported selection before asking questions. Paste after any browser switch.
+
+Only the supported structured export is accepted. Ordinary pasted text, arbitrary transcripts and unrelated JSON are rejected. Import does not authorize evidence transmission. Clear investigation removes the selection and conversation; Clear clipboard separately requests clipboard clearing.
 
 This directory is the browser component of that integration. It is also the publication boundary: private application history, findings, credentials and media must never be exported with it.
 
@@ -25,6 +42,8 @@ Node.js 26+, npm, and an AI Wallet/TensorPass account are needed for live infere
 npm ci
 cp .env.example .env.local
 npm test
+npx playwright install chromium
+npm run test:browser
 npm run build
 npm run dev
 ```
@@ -55,7 +74,15 @@ Offline saved findings remain in Android. Network/authentication failures, cance
 
 `src/sample.json` is a deliberately synthetic Uranus compound-claim regression fixture, unrelated to private saved findings. One proposition has a synthetic insufficient-evidence assessment; another is unassessed. It demonstrates why a compound assertion must not receive an invented collective verdict. Do not present it as real fact-checking.
 
-`npm test` includes validation, citation direction/attribution, selection isolation and an actual SDK tool loop driven by a **simulated** account session. It does not establish a live wallet connection. See the integration report for actual device outcomes.
+`npm test` includes validation, citation direction/attribution, selection isolation and an actual SDK tool loop driven by a **simulated** account session. `npm run test:browser` runs small desktop and Android-viewport interaction tests with a test-only SDK substitute. These cover sample/import consent, missing accounts, all three actual evidence-tool handlers, cancellation, clearing and favicon resolution. Neither suite establishes a live wallet connection. The test substitute is not imported by the production bundle. See [test results](TEST-RESULTS.md) for actual device outcomes.
+
+## Favicon and browser extensions
+
+The small local `public/favicon.svg` uses the existing dark green/lime palette. An explicit `./favicon.svg` link works with Vite development and its relative production base under the GitHub Pages project path. No external icon service or root-domain change is required.
+
+A missing application favicon is an application resource defect. Requests originating at `chrome-extension://…`, missing `cheetah.styles.css`, and Grammarly `RenderWithStyles` or experiment/gate telemetry messages belong to the injecting extension; those names alone do not implicate TensorPass. Compare a fresh extension-free Chromium session with the affected browser, recording the source URL and stack for any remaining warning. SDK warnings must be classified separately.
+
+Evidence and question inputs disable autocomplete and request Grammarly opt-out. These attributes are advisory, do not enforce privacy and cannot prevent a permitted extension from reading input. Disable writing assistants for sensitive selections. The page does not suppress console errors or change CSP, wallet binding or SDK security behavior.
 
 ## Official references
 

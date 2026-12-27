@@ -21,10 +21,12 @@ Recommendations assessed without adopting unsafe behavior:
 - Browser extension/keyboard/clipboard retention cannot be prevented by JavaScript memory cleanup. Disclosures describe that limit.
 - No private repository/history publication is authorized by a passing secret-pattern scan.
 
-## Final acceptance review — December 27
+## Final acceptance review ï¿½ December 27
 
 A second pair of independent DeepRelay sessions used the exact same DeepSeek and GLM model IDs. Both Base preflights and provider request records confirmed plan coverage and requested=served model identity. Only sanitized/relevant source was supplied; no private findings or credentials. DeepSeek reviewed contract/transport expectations; GLM reviewed final security, assessment isolation and private Git reproducibility.
 
-The lead added SDK onToolResult completion/failure indicators and verified them in a real Gemini turn on TECNO CH7. The formerly untracked private baseline was explicitly approved, committed and built from a fresh isolated clone. A helper's inference that a no-index patch hash proved prior Git tracking was rejected after checking Git behavior; nothing was reset/restored. Worker recommendations remained hypotheses until independently checked. No further worker inference was needed.
+The lead added SDK onToolResult completion/failure indicators and verified them in a real Gemini turn on TECNO CH7. The formerly untracked private baseline was explicitly approved, committed and built from a fresh isolated clone. A helper's inference that a no-index patch hash proved prior Git tracking was rejected after checking Git behavior; nothing was reset/restored. Worker recommendations remained hypotheses until independently checked. No further worker inference was needed for that earlier live-acceptance pass.
+
+Public-entry refinement: one additional read-only session used deeprelay/deepseek-v4.1-flash-1214 after a fresh preflight reported plan_covered=true and no charge. It inspected the selected UI/test files and their diff. Its final report was limited to an unrelated typography-hook false positive, so it is not treated as complete consent/security verification. The lead independently inspected the changed controller and export boundary and ran the automated and real-SDK browser checks. No GLM substitution or additional review model call was used.
 
 Gemini / gemini-helium-high is the SDK-reported live model identity. The public synthetic fixture's three tools completed and its separate target outcomes/uncertainties were preserved. Full results distinguish simulated automated tests from live Android evidence.

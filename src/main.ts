@@ -11,6 +11,7 @@ const status = el('status');
 const bundle = el<HTMLTextAreaElement>('bundle');
 const consent = el<HTMLInputElement>('consent');
 const question = el<HTMLTextAreaElement>('question');
+let selected: Finding | null = null;
 let finding: Finding | null = null;
 let history: ChatMessage[] = [{ role: 'system', content: SYSTEM }];
 let controller: AbortController | null = null;
@@ -53,10 +54,11 @@ for (const account of client.webAccounts) {
   el('accounts').append(button);
 }
 function clear() {
-  generation++; controller?.abort(); controller = null; finding = null;
+  generation++; controller?.abort(); controller = null; selected = null; finding = null;
   history = [{ role: 'system', content: SYSTEM }];
   bundle.value = ''; question.value = ''; consent.checked = false;
-  el('original').textContent = ''; el('selection').textContent = 'No evidence loaded.';
+  el('original').textContent = ''; el('selection').textContent = 'No evidence loaded. Start with the public sample or import a supported bundle.';
+  el<HTMLDetailsElement>('review').open = false;
   el('conversation').replaceChildren(); el('tools').replaceChildren();
   el<HTMLButtonElement>('stop').disabled = true; render();
 }
@@ -71,22 +73,42 @@ el('disconnect').onclick = () => {
   clear();
   void Promise.allSettled([client.disconnect(), client.signOut()]).then(render).catch(fail);
 };
+function selectEvidence(raw: string, label: string) {
+  const imported = parseFinding(raw);
+  clear();
+  selected = imported;
+  el('original').textContent = JSON.stringify(selected, null, 2);
+  el('selection').textContent = label + ' · ' + selected.finding_id + ' · ' + selected.topic.title +
+    ' · ' + selected.claims.length + ' selected claim(s). Review and authorize below. No request sent.';
+  el<HTMLDetailsElement>('review').open = true;
+}
 el('sample').onclick = () => {
-  clear(); bundle.value = JSON.stringify(sample, null, 2);
-  el('selection').textContent = 'Public synthetic sample only. Review and authorize before loading.';
+  selectEvidence(JSON.stringify(sample), 'Synthetic demonstration sample — not a verified real-world fact-check');
+};
+el('import').onclick = () => {
+  try { selectEvidence(bundle.value, 'Imported Truth Sayer evidence'); }
+  catch (error) { fail(error); }
 };
 el('load').onclick = () => {
   if (controller) return;
   try {
-    if (!consent.checked) throw new Error('Authorize this selected evidence before loading.');
-    const imported = parseFinding(bundle.value);
-    clear();
-    finding = imported;
-    el('original').textContent = JSON.stringify(finding, null, 2);
-    el('selection').textContent = finding.finding_id + ' · ' + finding.topic.title +
-      ' · ' + finding.claims.length + ' selected claim(s). No request sent yet.';
+    if (!selected) throw new Error('Load the public sample or import a supported evidence bundle first.');
+    if (!consent.checked) throw new Error('Check the authorization box for this selected evidence first.');
+    finding = selected;
+    el('selection').textContent = 'Authorized · ' + finding.finding_id +
+      ' · No request sent. Connect your AI account, then ask a question.';
     render();
   } catch (error) { fail(error); }
+};
+consent.onchange = () => {
+  if (!consent.checked && finding) {
+    generation++; controller?.abort(); controller = null; finding = null;
+    history = [{ role: 'system', content: SYSTEM }];
+    el('conversation').replaceChildren(); el('tools').replaceChildren();
+    el<HTMLButtonElement>('stop').disabled = true;
+    el('selection').textContent = 'Authorization withdrawn. Review and authorize the selected evidence to continue.';
+    render();
+  }
 };
 function message(label: string, value: string) {
   const node = document.createElement('article');

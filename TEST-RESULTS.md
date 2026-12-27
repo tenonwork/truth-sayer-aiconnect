@@ -1,5 +1,7 @@
 # Verification — 2026-12-27
 
+Public-entry and favicon refinement: see [current verification](DEMO-REFINEMENT.md). The live-inference procedure below records the earlier interface labels; the current sequence is Load public sample → Review and authorize → Connect account → Ask questions.
+
 **Live Android inference: PASS using TensorPass's first-party Browser.** A real connected Gemini account returned answers and invoked all three read-only evidence tools on TECNO CH7. Only the explicitly approved public synthetic sample was sent.
 
 | Verification | Result |

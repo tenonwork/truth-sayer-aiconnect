@@ -1,21 +1,35 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="description" content="Investigate selected Truth Sayer evidence with your own AI account.">
+<meta name="referrer" content="no-referrer"><meta name="description" content="Explore a synthetic Truth Sayer investigation with your own supported AI account. No Android app required.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <title>Truth Sayer · AI Connect</title></head><body>
-<main><header><p class="eyebrow">TRUTH SAYER / OPTIONAL INVESTIGATION</p><h1>Ask more of the evidence.</h1>
-<p>Read the original finding. Ask follow-up questions with your connected AI account.</p></header>
-<section><h2>Selected evidence</h2>
-<p>In Truth Sayer, choose “Investigate with AI Connect”, review the selection and copy it. Paste it here after connecting your wallet if you switch browsers.</p>
-<label for="bundle">Evidence bundle</label><textarea id="bundle" spellcheck="false" autocomplete="off" placeholder="Paste your selected Truth Sayer evidence"></textarea>
-<label class="consent"><input id="consent" type="checkbox"> I authorize sending this selection and my questions to the AI account and provider I connect. Clipboard contents may be visible to my keyboard or other permitted apps.</label>
-<div class="actions"><button id="load">Use selected evidence</button><button id="sample" class="secondary">Load public sample</button><button id="clear" class="secondary">Clear investigation</button><button id="clipboard" class="secondary">Clear clipboard</button></div>
-<p id="selection" role="status">No evidence loaded.</p><details><summary>Review original assessments and citations</summary><pre id="original"></pre></details></section>
-<section><h2>Your AI account</h2><p id="status" role="status">Loading official SDK…</p>
+<main><header><p class="eyebrow">TRUTH SAYER / AI CONNECT DEMO</p><h1>Ask more of the evidence.</h1>
+<p>Explore the investigation component of Truth Sayer. The full Android fact-checking application is private; this public demo works without it.</p>
+<ol class="steps"><li>Load sample</li><li>Review and authorize</li><li>Connect account</li><li>Ask questions</li></ol></header>
+<section aria-labelledby="explore-title"><h2 id="explore-title">Explore an investigation</h2>
+<p>Try an AI-powered investigation using a synthetic sample fact-check. Connect your own supported AI account to ask questions about the supplied evidence.</p>
+<p class="notice">Synthetic demonstration data only. This is not a verified real-world fact-check. You do not need the original Android application.</p>
+<button id="sample">Load public sample</button>
+<p>Loading the sample sends no evidence to an AI provider and asks no AI questions. Review it and explicitly authorize its use below.</p></section>
+<section aria-labelledby="import-title"><details id="import-panel"><summary id="import-title">Import evidence from Truth Sayer</summary>
+<p>Already using the Truth Sayer Android application? Paste an evidence bundle exported from a saved finding.</p>
+<p id="bundle-help">Only supported structured Truth Sayer evidence bundles are accepted. Ordinary pasted text, arbitrary transcripts and unsupported JSON formats are not accepted.</p>
+<label for="bundle">Exported evidence bundle</label><textarea id="bundle" spellcheck="false" autocomplete="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" aria-describedby="bundle-help input-privacy" placeholder="Paste an exported Truth Sayer evidence bundle…"></textarea>
+<div class="actions"><button id="import" class="secondary">Import evidence</button><button id="clipboard" class="secondary">Clear clipboard</button></div>
+<p id="input-privacy">Clipboard contents may be visible to your keyboard or other permitted apps. Disable writing-assistant extensions for sensitive evidence. Page settings cannot prevent a permitted browser extension from reading input.</p></details></section>
+<section aria-labelledby="review-title"><h2 id="review-title">Review and authorize</h2>
+<p id="selection" role="status">No evidence loaded. Start with the public sample or import a supported bundle.</p>
+<details id="review"><summary>Review original assessments and citations</summary><pre id="original" tabindex="0" aria-label="Selected evidence JSON"></pre></details>
+<label class="consent"><input id="consent" type="checkbox"> I authorize sending this selection and my questions to the AI account and provider I connect.</label>
+<div class="actions"><button id="load">Authorize evidence</button><button id="clear" class="secondary">Clear investigation</button></div>
+<p>Authorization applies only to this selection. Loading another sample or importing another bundle resets it. Evidence is sent only when you ask a question.</p></section>
+<section aria-labelledby="account-title"><h2 id="account-title">Your AI account</h2>
+<p>Live AI questions require your own supported connected account. Review and authorize the evidence first, then connect or sign in below.</p><p id="status" role="status">Loading official SDK…</p>
 <div class="actions"><button id="connect">Connect your AI</button><button id="wallet" class="secondary">Use TensorPass on Android</button><a id="install" href="https://tensorpass.app/wallet" target="_blank" rel="noreferrer">Get the wallet</a></div>
 <div id="accounts" class="actions"></div><button id="disconnect" class="secondary">Disconnect / sign out</button>
-<p>Evidence and chat stay in this tab’s memory until sent to your selected provider. Reloading or clearing removes them. No evidence is stored on our server. Account sign-in storage is managed by the official SDK.</p></section>
-<section><h2>Follow-up investigation</h2><p class="notice">AI interpretation is separate from the original Truth Sayer assessment. It is not independent confirmation and cannot change saved verdicts.</p>
-<div id="conversation" aria-live="polite"></div><form id="ask"><label for="question">Your question</label><textarea id="question" maxlength="4000" required placeholder="Which propositions have evidence, and which remain uncertain?"></textarea>
+<p>Evidence and chat stay in this tab’s memory until sent to your selected provider. Reloading or clearing removes the page’s references, but cannot guarantee removal of browser, extension or keyboard copies. No evidence is stored on our server. Account sign-in storage is managed by the official SDK.</p></section>
+<section aria-labelledby="follow-up-title"><h2 id="follow-up-title">Follow-up investigation</h2><p class="notice">AI interpretation is separate from the original Truth Sayer assessment. It is not independent confirmation and cannot change saved verdicts.</p>
+<div id="conversation" aria-live="polite"></div><form id="ask"><label for="question">Your question</label><textarea id="question" maxlength="4000" required autocomplete="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" placeholder="Which propositions have evidence, and which remain uncertain?"></textarea>
 <div class="actions"><button id="send">Ask your AI</button><button id="stop" type="button" class="secondary" disabled>Stop</button></div></form>
 <details><summary>Read-only tool activity</summary><ul id="tools"></ul></details></section>
 </main><script type="module" src="/src/main.ts"></script></body></html>
