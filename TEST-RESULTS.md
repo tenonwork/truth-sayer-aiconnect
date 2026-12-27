@@ -1,6 +1,6 @@
 # Verification — 2026-12-27
 
-**Live-account inference: PENDING.** The interface and tools are implemented; no live model answer is claimed.
+**Live-account inference: BLOCKED in external Chrome by the TensorPass wallet approval crash (#1245).** The interface and tools are implemented; no live model answer is claimed. Gemini account setup completed, but the crash locked the wallet and a subsequent unlock was not completed.
 
 | Verification | Result |
 | --- | --- |
@@ -9,7 +9,7 @@
 | Browser tests | PASS — 6 tests, including official SDK loop with simulated session |
 | npm audit | PASS — 0 vulnerabilities |
 | Existing Android build/unit tests | PASS — 29 unit tests |
-| TECNO CH7 tests | PASS — 5 targeted instrumentation tests |
+| TECNO CH7 tests | PASS — 6 targeted instrumentation tests, including explicitly opted-in real-selection read-only check |
 | Cross-runtime contract | PASS — Android-created synthetic bundle parsed by TypeScript contract |
 | Existing Worker regressions | PASS — 21 tests, no deployment changes |
 | Saved data | Database hash unchanged after updates and tests |
@@ -20,7 +20,7 @@
 | SDK in actual Chrome | PASS — noWallet state and Android route observed |
 | Connected wallet and real answer | BLOCKED in external Chrome — TensorPass 0.2.6 crashes after site approval; Gemini account was connected |
 | Live model-triggered evidence tools | PENDING |
-| Existing In-depth | Code unchanged; action remains visible; runtime chooser check pending |
+| Existing In-depth | PASS — original Android ChooserActivity opened with AI-app targets; no receiving app selected |
 | Public hosting | PASS — HTTP 200; GitHub Pages workflow succeeded |
 
 Tests reject stale/mismatched proposition assessments, unknown tool names, out-of-selection IDs, unexpected arguments, malformed/oversized bundles and unsafe citations. They preserve original verdicts, citation direction, attribution and uncertainty. The synthetic fixture deliberately leaves a separate proposition unassessed.

@@ -43,6 +43,34 @@ class AiConnectEvidenceDeviceTest {
         java.io.File(context.cacheDir, "aiconnect-synthetic-contract.json").writeText(exported.toString())
     }
 
+    @Test fun optedInRealSelectionRemainsReadOnly() {
+        val instrumentation = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+        org.junit.Assume.assumeTrue(
+            androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("approvedUranus") == "true")
+        val context = instrumentation.targetContext
+        val db = context.getDatabasePath("transcripts.db")
+        fun hash() = java.security.MessageDigest.getInstance("SHA-256").digest(db.readBytes()).toList()
+        val before = hash()
+        TranscriptStore(context).use { store ->
+            val video = store.readableDatabase.rawQuery(
+                "SELECT video_id,video_bytes FROM transcript WHERE capture_id=?", arrayOf("VA-01-0018")
+            ).use { cursor ->
+                check(cursor.moveToFirst()) { "Approved saved finding is unavailable." }
+                SavedVideo("VA-01-0018", cursor.getString(0), cursor.getLong(1))
+            }
+            val saved = requireNotNull(store.get(video))
+            val input = store.getAssessmentInput(saved.video, "T1", setOf("C1"))
+            val rows = AnalysisCoverage.read(context, store, saved.video).latest
+            val exported = AiConnectEvidence.bundle(input, rows, setOf("C1"))
+            assertEquals("C1", exported.getJSONArray("claims").getJSONObject(0).getString("id"))
+            assertEquals(1, exported.getJSONArray("claims").length())
+            assertFalse(exported.has("transcript"))
+            assertFalse(exported.has("credentials"))
+            java.io.File(context.cacheDir, "aiconnect-approved-selection.json").writeText(exported.toString())
+        }
+        assertEquals(before, hash())
+    }
+
     @Test fun rejectsEmptyOrUnknownSelection() {
         val input = AssessmentInput(ResearchTopic("F", "T", "Topic", "", emptyList()),
             emptyList(), emptyList(), emptyList())
