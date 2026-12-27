@@ -1,20 +1,20 @@
 # Publication boundary review
 
-Prepared 2026-12-27. Publish only a clean export of this directory plus explicitly copied Android integration source and a short hook patch. Never push the existing application repository or its history.
+Reviewed and explicitly approved by the owner on 2026-12-27. Only the clean export was published:
+https://github.com/tenonwork/truth-sayer-aiconnect
 
 Included: browser TypeScript/CSS/HTML, pinned manifest and lockfile, synthetic sample, tests, public site key, technical documentation, Android integration adapter and new device test, small AnalysisFlow hook patch.
 
-Excluded: existing .git, original application history, .wrangler, .env.local, node_modules, local.properties, Worker credentials/configuration, saved findings, transcripts, databases, APKs, video/audio, private test artifacts and helper transcripts. Screenshots must be reviewed individually before inclusion; a screenshot of a real finding is not automatically public.
+Excluded: existing .git, original application history, .wrangler, .env.local, node_modules, local.properties, Worker credentials/configuration, saved findings, transcripts, databases, APKs, video/audio, private test artifacts and helper transcripts. Screenshots require individual review before inclusion.
 
-The tpk_ value is a documented public site key. No provider token or backend secret is required by this integration. Basic token-pattern scans of new source and the export are supplemental checks, not a complete privacy review of the existing repository.
+The tpk_ value is a documented public site key. No provider token or backend secret is required. Token-pattern and private-path scans of the exported files returned no findings; these are supplemental checks, not a complete privacy review of the existing private repository.
 
-The Android source adapter references internal Truth Sayer models and is not a standalone Android application. The browser component is exported from the existing implementation, not developed as an unrelated second app.
+The public repository starts with a new root commit. The Android adapter references internal Truth Sayer models and is not a standalone Android application. The browser component is exported from the existing implementation.
 
-Publication target, pending explicit owner approval:
-- Repository: tenonwork/truth-sayer-aiconnect
 - Demo: https://tenonwork.github.io/truth-sayer-aiconnect/
 - Site key domain: tenonwork.github.io
+- Existing tenonwork.github.io repository was not modified.
+- Explore requires root-domain .well-known/DNS plus category/icon and remains pending.
+- GitHub identity tenonwork was verified with gh authentication and API.
 
-GitHub identity tenonwork was verified through gh authentication and API. The existing tenonwork.github.io repository will not be modified. Explore domain verification expects a root .well-known file or DNS record; project-path hosting alone does not satisfy it. Listing remains optional/pending rather than changing the existing personal site.
-
-No upstream issue/PR is prepared without a reproducible TensorPass SDK bug. The contribution rules require model/version disclosure, prior issue claiming for fixes, two independent human peer reviews on the latest commit, and real-browser evidence. The supplied synthetic SDK-loop test is not live evidence.
+No upstream issue/PR was created: testing has not established a reproducible SDK bug. The official contribution rules require real evidence, model/version disclosure and relevant issue claiming/reviews. The synthetic SDK-loop test is explicitly labelled simulated.

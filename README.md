@@ -43,6 +43,8 @@ For Android USB testing, run `adb reverse tcp:5179 tcp:5179`, then enter `http:/
 
 Chrome on Android uses the SDK's `handOverToApp()` from the **Use TensorPass on Android** button. Install TensorPass through the official store link and approve the site/account. If Chrome requests local network access, allow it for this site. Return to the original Chrome tab. Paste the evidence after any browser switch; the app sends no evidence in its navigation link.
 
+Device testing found TensorPass 0.2.6 crashing after approval in the external-Chrome route, matching [upstream #1245](https://github.com/tensorpass/aiconnect/issues/1245). Live inference is not yet verified. The documented TensorPass Browser tab is a separate supported route; open the public page there and paste the selection after connecting.
+
 The page also exposes the official SDK's web-account sign-ins. These are alternatives, not proof that the Android wallet transport was tested. No subscription purchase is required by this integration and none is automated.
 
 Offline saved findings remain in Android. Network/authentication failures, cancellation and a two-minute timeout leave original assessments untouched. Import validates a 256 KiB limit, identifiers, exact quotations, verdict enum, source URLs and duplicate rows. Tool calls reject unknown names, out-of-selection identifiers and extra arguments.
