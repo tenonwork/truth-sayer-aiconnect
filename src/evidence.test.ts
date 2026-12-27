@@ -66,8 +66,16 @@ test('official SDK runs read-only tools and returns final answer using simulated
       return { message, finishReason: calls === 1 ? 'tool_calls' : 'stop' };
     },
   };
+  const completed: string[] = [];
   const added = await runConversation({ session: session as any, tools: evidenceTools(parseFinding(raw)),
-    messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: 'Separate the propositions.' }] });
+    messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: 'Separate the propositions.' }],
+    onToolResult: (call, result) => {
+      assert.equal(call.id, 'one');
+      assert.equal(JSON.parse(result).claim.id, 'C1');
+      completed.push(call.name);
+    },
+  });
   assert.equal(calls, 2);
+  assert.deepEqual(completed, ['get_claim_evidence']);
   assert.match(finalAnswer(added)?.content || '', /P2 is unassessed/);
 });

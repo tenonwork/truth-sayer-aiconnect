@@ -1,5 +1,5 @@
 // Runs optional follow-up chat; private evidence and history are never persisted by this page.
-import { AiConnect, finalAnswer, runConversation } from '@tensorpass/aiconnect';
+import { AiConnect, finalAnswer, isToolError, runConversation } from '@tensorpass/aiconnect';
 import type { ChatMessage } from '@tensorpass/aiconnect';
 import { evidenceTools, parseFinding, SYSTEM } from './evidence.ts';
 import type { Finding } from './evidence.ts';
@@ -117,6 +117,7 @@ el<HTMLFormElement>('ask').onsubmit = async event => {
       history = [{ role: 'system', content: SYSTEM }];
       message('CONVERSATION RESET', 'Earlier turns were cleared at the conversation limit. Evidence is still selected.');
     }
+    const toolRows = new Map<string, HTMLLIElement>();
     const added = await runConversation({
       session: state.session, tools: evidenceTools(finding), messages: [...history, asked],
       signal: abort.signal, maxSteps: 8, maxToolCalls: 24,
@@ -124,8 +125,20 @@ el<HTMLFormElement>('ask').onsubmit = async event => {
       onToolCall: call => {
         if (generation !== requestGeneration) return;
         const li = document.createElement('li');
-        li.textContent = call.name + ' · reading selected evidence';
+        const name = ['list_claims', 'get_claim_evidence', 'get_assessment'].includes(call.name)
+          ? call.name : 'Unknown tool';
+        li.textContent = name + ' · reading selected evidence';
+        toolRows.set(call.id, li);
         el('tools').append(li);
+      },
+      onToolResult: (call, result) => {
+        if (generation !== requestGeneration) return;
+        const row = toolRows.get(call.id);
+        if (row) {
+          const name = ['list_claims', 'get_claim_evidence', 'get_assessment'].includes(call.name)
+            ? call.name : 'Unknown tool';
+          row.textContent = name + (isToolError(result) ? ' · failed' : ' · completed');
+        }
       },
     });
     if (generation !== requestGeneration) return;
