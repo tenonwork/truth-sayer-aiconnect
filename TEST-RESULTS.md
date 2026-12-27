@@ -1,37 +1,57 @@
 # Verification — 2026-12-27
 
-**Live-account inference: BLOCKED in external Chrome by the TensorPass wallet approval crash (#1245).** The interface and tools are implemented; no live model answer is claimed. Gemini account setup completed, but the crash locked the wallet and a subsequent unlock was not completed.
+**Live Android inference: PASS using TensorPass's first-party Browser.** A real connected Gemini account returned answers and invoked all three read-only evidence tools on TECNO CH7. Only the explicitly approved public synthetic sample was sent.
 
 | Verification | Result |
 | --- | --- |
-| SDK | Official @tensorpass/aiconnect 0.1.27 installed and pinned |
-| Browser build | PASS — TypeScript, Vite 8.4.6 |
-| Browser tests | PASS — 6 tests, including official SDK loop with simulated session |
-| npm audit | PASS — 0 vulnerabilities |
-| Existing Android build/unit tests | PASS — 29 unit tests |
-| TECNO CH7 tests | PASS — 6 targeted instrumentation tests, including explicitly opted-in real-selection read-only check |
-| Cross-runtime contract | PASS — Android-created synthetic bundle parsed by TypeScript contract |
-| Existing Worker regressions | PASS — 21 tests, no deployment changes |
-| Saved data | Database hash unchanged after updates and tests |
-| Real saved finding UI | PASS — opened original finding and claim-specific consent |
-| Android-to-Chrome | PASS — explicitly consented selection copied; static local page opened |
-| Missing-wallet fallback | PASS — official SDK opened Google Play |
-| Wallet | Official TensorPass 0.2.6 installed from Google Play |
-| SDK in actual Chrome | PASS — noWallet state and Android route observed |
-| Connected wallet and real answer | BLOCKED in external Chrome — TensorPass 0.2.6 crashes after site approval; Gemini account was connected |
-| Live model-triggered evidence tools | PENDING |
-| Existing In-depth | PASS — original Android ChooserActivity opened with AI-app targets; no receiving app selected |
-| Public hosting | PASS — HTTP 200; GitHub Pages workflow succeeded |
+| Official SDK | @tensorpass/aiconnect 0.1.27, pinned |
+| Browser build/tests | PASS — TypeScript, Vite 8.4.6, six tests; npm audit zero vulnerabilities |
+| Fresh private checkout | PASS — Android APK, instrumentation APK, 29 unit tests; 21 Worker tests |
+| Existing device tests | Previously PASS — six targeted TECNO instrumentation tests, including opted-in real-selection local read-only check; not rerun in final session |
+| Saved data | Existing installed app preserved; saved database SHA-256 unchanged |
+| Existing In-depth | Previously PASS — Android ChooserActivity opened; no recipient selected |
+| Selected-finding launch | Previously PASS — original Uranus C1 consent/copy/open; private evidence checked locally, without model inference |
+| First-party Browser connection | LIVE PASS — public Pages site approved in TensorPass 0.2.6 on Android 12 |
+| Provider/model | SDK-reported Gemini / gemini-helium-high; underlying model weights not independently identified |
+| Model-triggered tools | LIVE PASS — list_claims, get_claim_evidence, get_assessment each completed |
+| Assessment separation | LIVE PASS — whole assertion unassessed, P1 insufficient_evidence, P2 unassessed; no collective verdict invented |
+| Citations/uncertainty | LIVE PASS for citation-empty sample — answer says none exist and retains synthetic/excerpt-only uncertainty |
+| Positive URL citations | Automated direction/attribution checks PASS; not exercised in final live sample |
+| External Chrome wallet route | Still BLOCKED by wallet 0.2.6 approval crash tracked in #1245 |
+| Desktop alternative | Not run; Android first-party route succeeded |
+| Public deployment | PASS — workflow link below |
 
-Tests reject stale/mismatched proposition assessments, unknown tool names, out-of-selection IDs, unexpected arguments, malformed/oversized bundles and unsafe citations. They preserve original verdicts, citation direction, attribution and uncertainty. The synthetic fixture deliberately leaves a separate proposition unassessed.
+## Live procedure and observed result
 
-External Chrome approval reproduced the proprietary Android wallet crash already tracked at https://github.com/tensorpass/aiconnect/issues/1245. Device: Android 12, TECNO CH7; Chrome 159.0.8154.112; wallet 0.2.6, versionCode 2006; SDK 0.1.27. No private finding or question had been sent when it crashed. A duplicate issue was not filed. The documented TensorPass built-in browser is a separate transport still being checked.
+On 2026-12-27, approximately 14:49 and 15:00 Africa/Nairobi, the owner-unlocked wallet used its already connected Gemini account. In TensorPass's native Browser tab, open https://tenonwork.github.io/truth-sayer-aiconnect/, choose Load public sample, check consent, Use selected evidence, then Connect your AI and approve the site.
 
-![Actual TECNO Chrome interface before account connection](screenshots/tecno-chrome-interface.png)
+The sample is PUBLIC-SYNTHETIC-URANUS, claim C1. It intentionally contains no source URLs. It is a regression fixture, not a researched finding or independent confirmation.
 
-The screenshot shows the actual device browser interface, not a live AI answer.
+The final live question was:
 
-Workflow evidence:
-https://github.com/tenonwork/truth-sayer-aiconnect/actions/runs/52097195156
+> Call list_claims then get_claim_evidence and get_assessment for C1. In under 100 words name each target and its original outcome. State whether citations exist and the key uncertainty. Do not add a verdict.
 
-The Android adapter and hook patch are exported from the existing application. Building the full Android app requires its private baseline; this repository does not include that app or its history.
+The actual response separately reported the whole assertion and P2 as unassessed, P1 as insufficient_evidence, no citations, synthetic provenance and excerpt-only scope. It stated that insufficient evidence is not contradiction. All three activity rows changed to completed through the official SDK onToolResult callback. The answer was displayed under AI INTERPRETATION · NOT INDEPENDENT CONFIRMATION. No saved verdict write-back exists.
+
+The first live turn observed calls and a complete answer; the second verified explicit completion statuses in deployed commit eac59ec. Status logging records tool name and success/failure only, without argument/result payloads.
+
+## Automated and prior device evidence
+
+Six browser tests include an official SDK loop using a **simulated** session. That test is distinct from the live Android run. Tests cover selection isolation, malformed/oversized bundles, stale/mismatched targets, unsupported arguments, citation safety/direction and attribution. Earlier real C1 local checks returned three citations without transmitting that private selection to a model.
+
+The Android adapter and hook patch are exported from the existing app; this public repository excludes the full private app/history. The owner-approved private baseline 3582cd7 built from a fresh local clone without copying working-tree source or local.properties. No app reinstall or production Worker deployment occurred during final acceptance.
+
+External Chrome failure remains tracked at https://github.com/tensorpass/aiconnect/issues/1245. No duplicate issue, security-mechanism removal, handshake downgrade or wallet patch was attempted. The documented first-party route succeeded using the same current SDK.
+
+Verification deployment: https://github.com/tenonwork/truth-sayer-aiconnect/actions/runs/52104654349
+
+Earlier device interface capture (before live testing):
+![TECNO Chrome interface](screenshots/tecno-chrome-interface.png)
+
+## Approved live device captures
+
+These actual screenshots show only the public synthetic selection and generic connection metadata. Individually reviewed and owner-approved on December 27.
+
+![First-party Browser connected to Gemini](screenshots/final-connected-gemini.png)
+![Real model response preserving separate outcomes](screenshots/final-gemini-outcomes.png)
+![All three model-triggered tools completed](screenshots/final-tool-completion.png)

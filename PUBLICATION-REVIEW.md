@@ -18,3 +18,5 @@ The public repository starts with a new root commit. The Android adapter referen
 - GitHub identity tenonwork was verified with gh authentication and API.
 
 No upstream issue/PR was created: testing has not established a reproducible SDK bug. The official contribution rules require real evidence, model/version disclosure and relevant issue claiming/reviews. The synthetic SDK-loop test is explicitly labelled simulated.
+
+Final acceptance update: the three screenshots final-connected-gemini.png, final-gemini-outcomes.png and final-tool-completion.png were visually reviewed and explicitly owner-approved for publication. They show public synthetic data only, generic status icons and the SDK-reported Gemini alias; no account address, credentials, private finding or notification text. Raw UI dumps and private backups remain excluded. Final live evidence uses only PUBLIC-SYNTHETIC-URANUS. The private approved source baseline remains in the private repository; its history is not exported.

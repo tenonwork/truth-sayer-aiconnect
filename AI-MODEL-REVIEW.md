@@ -20,3 +20,11 @@ Recommendations assessed without adopting unsafe behavior:
 - Typed FactualAssessment.json() always supplies supporting/contradicting arrays; a legacy missing-field JSON row cannot reach this typed exporter through the existing deserializer. No permissive reconstruction was added.
 - Browser extension/keyboard/clipboard retention cannot be prevented by JavaScript memory cleanup. Disclosures describe that limit.
 - No private repository/history publication is authorized by a passing secret-pattern scan.
+
+## Final acceptance review — December 27
+
+A second pair of independent DeepRelay sessions used the exact same DeepSeek and GLM model IDs. Both Base preflights and provider request records confirmed plan coverage and requested=served model identity. Only sanitized/relevant source was supplied; no private findings or credentials. DeepSeek reviewed contract/transport expectations; GLM reviewed final security, assessment isolation and private Git reproducibility.
+
+The lead added SDK onToolResult completion/failure indicators and verified them in a real Gemini turn on TECNO CH7. The formerly untracked private baseline was explicitly approved, committed and built from a fresh isolated clone. A helper's inference that a no-index patch hash proved prior Git tracking was rejected after checking Git behavior; nothing was reset/restored. Worker recommendations remained hypotheses until independently checked. No further worker inference was needed.
+
+Gemini / gemini-helium-high is the SDK-reported live model identity. The public synthetic fixture's three tools completed and its separate target outcomes/uncertainties were preserved. Full results distinguish simulated automated tests from live Android evidence.

@@ -43,7 +43,9 @@ For Android USB testing, run `adb reverse tcp:5179 tcp:5179`, then enter `http:/
 
 Chrome on Android uses the SDK's `handOverToApp()` from the **Use TensorPass on Android** button. Install TensorPass through the official store link and approve the site/account. If Chrome requests local network access, allow it for this site. Return to the original Chrome tab. Paste the evidence after any browser switch; the app sends no evidence in its navigation link.
 
-Device testing found TensorPass 0.2.6 crashing after approval in the external-Chrome route, matching [upstream #1245](https://github.com/tensorpass/aiconnect/issues/1245). Live inference is not yet verified. The documented TensorPass Browser tab is a separate supported route; open the public page there and paste the selection after connecting.
+**Verified on TECNO CH7 / Android 12:** use TensorPass 0.2.6's built-in **Browser** tab, open the public page, load the public sample (or explicitly consent to a selected bundle), and connect the already configured account. A real Gemini response and successful completion of all three evidence tools were observed on December 27. SDK-reported model: `gemini-helium-high`. The synthetic sample's separate outcomes and uncertainty were retained; no citations were fabricated. See [test results](TEST-RESULTS.md) for scope and reproduction.
+
+The external-Chrome route still crashes after wallet approval, matching [upstream #1245](https://github.com/tensorpass/aiconnect/issues/1245). The first-party Browser succeeded with SDK 0.1.27 without weakening binding or downgrading the handshake. Desktop inference and positive-URL citation handling were not live-tested.
 
 The page also exposes the official SDK's web-account sign-ins. These are alternatives, not proof that the Android wallet transport was tested. No subscription purchase is required by this integration and none is automated.
 
